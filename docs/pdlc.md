@@ -24,7 +24,7 @@ Every **new product feature** and every **user-visible bugfix** follows this pat
 6. **Unit tests** — New core logic ≥95% line coverage. Positive and negative. No timing-sensitive asserts. `cargo test` must pass.
 7. **Review** — Diff vs FR consequences. If the diff is large, security-sensitive, or Ferenc asks, run `bmad-code-review`. Fix blockers before build.
 8. **Changelog + website** — `CHANGELOG.md` first. User-facing copy when the site must explain the change. DMG and tenprintsoftware.com wait until a public increment.
-9. **Commit + push** — One release commit after tests. Push `origin HEAD`. Close the GitHub stories and epic. Set those Project items to `Done`.
+9. **Commit + push** — One release commit after tests. Push `origin HEAD`. Always wait for and verify the GitHub Actions CI run (`gh run watch --exit-status`) after every push. If any step fails, inspect `gh run view --log-failed` and fix it before closing issues or ending the turn. Close the GitHub stories and epic. Set those Project items to `Done`.
 
 ## Do not
 
